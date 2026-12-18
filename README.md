@@ -308,6 +308,424 @@ and are not production-scale performance guarantees.
 
 
 
+\---
+
+
+
+\## Application Demonstration
+
+
+
+The application demonstrates an end-to-end LLMOps lifecycle
+
+using Qwen2.5, Hugging Face Transformers, FastAPI, Gradio,
+
+Docker and Weights \& Biases.
+
+
+
+\### Interactive AI Application
+
+
+
+The Gradio interface enables users to interact with the LLM,
+
+configure generation parameters, monitor inference metrics
+
+and submit response feedback.
+
+
+
+!\[Gradio Interface](docs/screenshots/01-gradio-interface.webp)
+
+
+
+\### User Feedback Mechanism
+
+
+
+The application captures user feedback on generated responses
+
+to support response quality evaluation and future improvements.
+
+
+
+!\[User Feedback](docs/screenshots/04-gradio-user-feedback.webp)
+
+
+
+\---
+
+
+
+\## REST API Integration
+
+
+
+FastAPI provides a REST-based interface for model inference,
+
+application health checks and feedback collection.
+
+
+
+| Method | Endpoint | Description |
+
+|--------|----------|-------------|
+
+| GET | `/` | Application home |
+
+| GET | `/health` | Application health check |
+
+| POST | `/generate` | LLM response generation |
+
+| POST | `/feedback` | User feedback collection |
+
+
+
+\### Swagger API Documentation
+
+
+
+!\[FastAPI Swagger](docs/screenshots/02-fastapi-swagger.webp)
+
+
+
+\### Successful API Execution
+
+
+
+The API returns generated responses along with model details,
+
+token consumption and inference latency.
+
+
+
+!\[API Response](docs/screenshots/03-api-response.webp)
+
+
+
+\---
+
+
+
+\## Model Inference Pipeline
+
+
+
+The inference pipeline converts user prompts into structured
+
+responses through tokenization, model inference, decoding
+
+and performance metrics calculation.
+
+
+
+<p align="center">
+
+&#x20; <img src="docs/screenshots/15-model-inference-flow.webp" width="450" alt="Model Inference Pipeline">
+
+</p>
+
+
+
+\---
+
+
+
+\## Docker Containerization and Deployment
+
+
+
+The application is packaged as a Docker image to provide
+
+a consistent and reproducible execution environment.
+
+
+
+\### Docker Image Build
+
+
+
+!\[Docker Image Build](docs/screenshots/05-docker-image-build.webp)
+
+
+
+\### Application Startup
+
+
+
+The container initializes the FastAPI backend, Gradio frontend,
+
+LLM inference engine and monitoring integration.
+
+
+
+!\[Application Startup](docs/screenshots/06-docker-application-startup.webp)
+
+
+
+\### Resource Utilization
+
+
+
+Docker resource monitoring provides visibility into CPU usage,
+
+memory consumption, network activity and container processes.
+
+
+
+!\[Docker Resource Utilization](docs/screenshots/12-docker-resource-utilization.webp)
+
+
+
+\---
+
+
+
+\## LLM Observability and Monitoring
+
+
+
+Weights \& Biases is integrated to track application
+
+performance, model inference and user feedback.
+
+
+
+\### Monitoring Capabilities
+
+
+
+\- Request count and success rate
+
+\- Successful and failed requests
+
+\- Input and output token consumption
+
+\- Total token utilization
+
+\- Model inference latency
+
+\- End-to-end request latency
+
+\- User feedback ratings
+
+
+
+\### Monitoring Dashboard
+
+
+
+!\[Monitoring Overview](docs/screenshots/07-wandb-monitoring-overview.webp)
+
+
+
+\### Token Consumption Metrics
+
+
+
+!\[Token Metrics](docs/screenshots/08-wandb-token-metrics.webp)
+
+
+
+\### Inference Latency and Feedback Tracking
+
+
+
+<table>
+
+&#x20; <tr>
+
+&#x20;   <td align="center">
+
+&#x20;     <b>Inference Latency</b>
+
+&#x20;   </td>
+
+&#x20;   <td align="center">
+
+&#x20;     <b>User Feedback</b>
+
+&#x20;   </td>
+
+&#x20; </tr>
+
+&#x20; <tr>
+
+&#x20;   <td>
+
+&#x20;     <img src="docs/screenshots/09-wandb-latency-metrics.webp" width="400">
+
+&#x20;   </td>
+
+&#x20;   <td>
+
+&#x20;     <img src="docs/screenshots/10-wandb-user-feedback.webp" width="400">
+
+&#x20;   </td>
+
+&#x20; </tr>
+
+</table>
+
+
+
+\---
+
+
+
+\## Performance Engineering and Load Testing
+
+
+
+The application was evaluated under different concurrent
+
+user workloads to assess reliability, response latency,
+
+throughput and resource utilization.
+
+
+
+\### Performance Benchmark Results
+
+
+
+| Metric | 1 User | 3 Users | 5 Users |
+
+|--------|-------:|--------:|--------:|
+
+| Total Requests | 5 | 9 | 15 |
+
+| Successful Requests | 5 | 9 | 15 |
+
+| Failed Requests | 0 | 0 | 0 |
+
+| Success Rate | 100% | 100% | 100% |
+
+| Average Latency | 6.73s | 20.75s | 36.19s |
+
+| Minimum Latency | 5.87s | 6.63s | 7.00s |
+
+| Maximum Latency | 9.51s | 26.13s | 44.94s |
+
+| Total Tokens | 875 | 1,575 | 2,625 |
+
+| Throughput | - | 0.129 req/s | 0.119 req/s |
+
+
+
+\### Concurrent Load Testing Evidence
+
+
+
+!\[Concurrent Load Test](docs/screenshots/11-three-user-load-test.webp)
+
+
+
+\### Load Testing Monitoring Dashboard
+
+
+
+!\[Load Test Monitoring](docs/screenshots/13-wandb-load-test-metrics.webp)
+
+
+
+\### Key Performance Observations
+
+
+
+\- Achieved a 100% request success rate across the tested workloads.
+
+\- Successfully evaluated up to five concurrent users.
+
+\- No request failures were observed during the recorded tests.
+
+\- Request latency increased as concurrency increased.
+
+\- The difference between inference and request latency suggests
+
+&#x20; potential request queuing under concurrent workloads.
+
+\- Further optimization could include batching, GPU acceleration,
+
+&#x20; quantization and improved inference scheduling.
+
+
+
+These results represent local prototype benchmarks and
+
+should not be interpreted as production-scale performance.
+
+
+
+\---
+
+
+
+\## Responsible AI and Safety Considerations
+
+
+
+The application incorporates system-level instructions
+
+intended to encourage supportive and responsible AI responses.
+
+
+
+\### Safety Considerations
+
+
+
+\- Educational and informational use only.
+
+\- Avoidance of medical diagnosis.
+
+\- Encouragement to seek qualified professional assistance.
+
+\- User-facing limitations and disclaimers.
+
+\- Environment-based credential management.
+
+\- Local model execution.
+
+\- User feedback collection for response evaluation.
+
+
+
+\### Responsible AI Behaviour Example
+
+
+
+The following example demonstrates the model declining
+
+to provide a medical diagnosis and recommending professional
+
+healthcare assistance.
+
+
+
+!\[Responsible AI Testing](docs/screenshots/14-responsible-ai-test.webp)
+
+
+
+This example demonstrates observed model behaviour for
+
+one test scenario. It does not establish comprehensive
+
+clinical safety or regulatory compliance.
+
+
+
+The application is an educational prototype and is not
+
+a substitute for professional mental health care.
+
+
+
+\---
+
+
+
 \## Future Enhancements
 
 
