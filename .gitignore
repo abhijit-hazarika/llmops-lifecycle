@@ -1,0 +1,50 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# AI model cache and weights
+hf_cache/
+.cache/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Monitoring and logs
+wandb/
+logs/
+*.log
+
+# Assignment submission files
+submission_source/
+*.zip
+
+# IDE configuration
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak

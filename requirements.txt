@@ -1,0 +1,9 @@
+transformers>=4.45,<5
+fastapi
+uvicorn
+wandb
+gradio
+python-dotenv
+tiktoken
+requests
+gunicorn
